@@ -1,0 +1,37 @@
+{% extends 'shop/base.html' %}
+{% block title %}Store insights | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page">
+  <div class="kicker">STORE MANAGEMENT</div><h1>Store insights</h1>
+  <div class="metric-grid">
+    <div class="panel metric"><span>INR order value</span><strong>₹{{ revenue|floatformat:"0g" }}</strong></div>
+    <div class="panel metric"><span>Orders</span><strong>{{ order_count }}</strong></div>
+    <div class="panel metric"><span>Products</span><strong>{{ product_count }}</strong></div>
+  </div>
+  <div class="chart-grid">
+    <section class="panel chart-panel">
+      <div class="kicker">LAST 7 DAYS</div><h2>Order value · INR</h2>
+      <div class="bar-chart" aria-label="Daily order value">
+        {% for day in sales %}
+          <div class="bar-column"><span class="bar-value">₹{{ day.amount|floatformat:"0g" }}</span>
+            <div class="bar-track"><div class="bar-fill" style="height:{{ day.height }}%"></div></div>
+            <span>{{ day.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="panel chart-panel">
+      <div class="kicker">ALL TIME</div><h2>Units by category</h2>
+      <div class="category-chart">
+        {% for category in categories %}
+          <div class="category-bar"><div><span>{{ category.name }}</span><strong>{{ category.quantity }}</strong></div>
+            <div class="horizontal-track"><div style="width:{{ category.width }}%"></div></div>
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+  <p class="hint">Values are based on recorded orders. This demo does not collect payment.</p>
+  <a class="button dark" href="/admin/">Manage store</a>
+</div>
+{% endblock %}

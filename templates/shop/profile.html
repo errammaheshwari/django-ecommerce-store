@@ -1,0 +1,18 @@
+{% extends 'shop/base.html' %}
+{% block title %}My profile | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page narrow">
+  <div class="kicker">YOUR ACCOUNT</div><h1>My profile</h1>
+  <div class="panel profile-summary">
+    <div class="profile-avatar" aria-hidden="true">{{ user.username|first|upper }}</div>
+    <div><strong>{{ user.username }}</strong><small>Member since {{ user.date_joined|date:"F j, Y" }}</small></div>
+    <a class="button dark" href="{% url 'orders' %}">My orders · {{ order_count }}</a>
+  </div>
+  <div class="panel profile-form">
+    <h2>Personal details</h2>
+    <form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}
+      <button class="button dark">Save details</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

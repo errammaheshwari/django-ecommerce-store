@@ -1,0 +1,22 @@
+{% extends 'shop/base.html' %}
+{% block title %}Your cart | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page narrow"><div class="kicker">YOUR SHOPPING BAG</div><h1>Your cart</h1>
+{% if rows %}
+  <div class="panel">
+    {% for row in rows %}
+      <div class="cart-row"><div><a class="product-name" href="{{ row.product.get_absolute_url }}">{{ row.product.name }}</a><small>₹{{ row.product.price|floatformat:"0g" }} each</small></div>
+        <form method="post" action="{% url 'update_cart' row.product.pk %}" class="quantity-form">{% csrf_token %}
+          <input aria-label="Quantity for {{ row.product.name }}" type="number" name="quantity" min="0" max="{{ row.product.stock }}" value="{{ row.quantity }}">
+          <button class="small-button">Update</button>
+        </form>
+        <strong>₹{{ row.subtotal|floatformat:"0g" }}</strong>
+      </div>
+    {% endfor %}
+    <p class="hint">Set quantity to 0 to remove an item.</p>
+    <div class="total-row"><strong>Total</strong><strong>₹{{ total|floatformat:"0g" }}</strong></div>
+    <a class="button dark" href="{% url 'checkout' %}">Continue to checkout →</a>
+  </div>
+{% else %}<div class="panel"><p>Your cart is empty.</p><a class="button dark" href="{% url 'catalog' %}">Browse products</a></div>{% endif %}
+</div>
+{% endblock %}

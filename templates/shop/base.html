@@ -1,0 +1,42 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Form &amp; Field{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'shop/site.css' %}">
+  <script src="{% static 'shop/site.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="{% url 'catalog' %}" aria-label="Form and Field home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M7 8h22v6H13v5h13v6H13v5H7z" fill="currentColor"/></svg></span>
+        <span>Form <i>&amp;</i> Field</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'catalog' %}">Shop</a>
+        {% if user.is_staff %}<a href="{% url 'insights' %}">Insights</a>{% endif %}
+        {% if user.is_authenticated %}
+          <a href="{% url 'profile' %}">My profile</a>
+          <a href="{% url 'orders' %}">My orders</a>
+          <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="text-button" type="submit">Sign out</button></form>
+        {% else %}
+          <a href="{% url 'login' %}">Sign in</a>
+        {% endif %}
+        <a class="cart-link" href="{% url 'cart' %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          Cart <span id="cart-count">{{ cart_count }}</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if messages %}<div class="messages">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><strong>Form &amp; Field</strong><span>Thoughtful objects for everyday living.</span><a href="{% url 'photo_credits' %}">Photo credits</a></div></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

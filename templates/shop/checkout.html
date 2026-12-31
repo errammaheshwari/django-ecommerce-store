@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block title %}Checkout | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page narrow"><div class="kicker">ORDER DETAILS</div><h1>Checkout</h1>
+  <div class="panel">
+    <p>Order total <strong>₹{{ total|floatformat:"0g" }}</strong></p>
+    <form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}
+      <p class="hint">This demo records your order. No payment is collected.</p>
+      <button class="button dark">Place order</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

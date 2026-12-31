@@ -1,0 +1,19 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page">
+  <a class="back" href="{% url 'catalog' %}#collection">← Back to collection</a>
+  <div class="detail-grid">
+    <div class="detail-art tone-{{ product.art }}"><img src="{% static 'shop/photos/' %}{{ product.art }}.jpg" alt="{{ product.name }} illustrative photograph"></div>
+    <div class="detail-copy"><div class="kicker">{{ product.category }}</div><h1>{{ product.name }}</h1>
+      <div class="detail-price">₹{{ product.price|floatformat:"0g" }}</div><p>{{ product.description }}</p>
+      {% if product.stock %}<p class="stock">● In stock</p>{% else %}<p>Out of stock</p>{% endif %}
+      <form action="{% url 'add_to_cart' product.pk %}" method="post" class="add-form buy-form">{% csrf_token %}
+        <label>Quantity <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}"></label>
+        <button class="button dark" {% if not product.stock %}disabled{% endif %}>Add to cart</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

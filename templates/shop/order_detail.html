@@ -1,0 +1,9 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div class="inner-page narrow"><div class="kicker">{{ order.status }}</div><h1>Order #{{ order.pk }}</h1>
+<div class="panel"><p>Placed {{ order.created|date:"M j, Y" }}</p>
+{% for item in order.items.all %}<div class="total-row"><span>{{ item.product.name }} × {{ item.quantity }}</span><strong>{% if order.currency == "USD" %}${{ item.subtotal|floatformat:"2" }}{% else %}₹{{ item.subtotal|floatformat:"0g" }}{% endif %}</strong></div>{% endfor %}
+<div class="total-row"><strong>Total</strong><strong>{% if order.currency == "USD" %}${{ order.total|floatformat:"2" }}{% else %}₹{{ order.total|floatformat:"0g" }}{% endif %}</strong></div>
+<p>Shipping address<br>{{ order.address|linebreaksbr }}</p>
+<a class="button dark" href="{% url 'orders' %}">My orders</a></div></div>
+{% endblock %}

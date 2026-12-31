@@ -1,0 +1,9 @@
+{% extends 'shop/base.html' %}
+{% block title %}Register | Form &amp; Field{% endblock %}
+{% block content %}
+<div class="inner-page narrow"><div class="kicker">YOUR ACCOUNT</div><h1>Create an account</h1>
+  <div class="panel"><form method="post" class="stack-form">{% csrf_token %}{{ form.as_p }}
+    <button class="button dark">Create account</button>
+  </form><p>Already registered? <a href="{% url 'login' %}">Sign in</a></p></div>
+</div>
+{% endblock %}

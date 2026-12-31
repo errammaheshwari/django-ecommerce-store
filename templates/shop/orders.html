@@ -1,0 +1,7 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<div class="inner-page narrow"><div class="kicker">ACCOUNT</div><h1>My orders</h1><div class="panel">
+{% for order in orders %}<div class="total-row"><a href="{% url 'order_detail' order.pk %}">Order #{{ order.pk }} · {{ order.created|date:"M j, Y" }}</a><strong>{% if order.currency == "USD" %}${{ order.total|floatformat:"2" }}{% else %}₹{{ order.total|floatformat:"0g" }}{% endif %}</strong></div>
+{% empty %}<p>You have no orders yet.</p><a href="{% url 'catalog' %}">Browse products</a>{% endfor %}
+</div></div>
+{% endblock %}
